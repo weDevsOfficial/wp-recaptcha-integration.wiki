@@ -1,5 +1,3 @@
-# The Language Setting
-
 **Auto detect:** A NoCaptcha will not request any specific language from the google API. Google will send a localized version depending on your visitors browser language. 
 
 **WordPress language:** The plugin will try to load a localized version of the WordPress language setting. If the Captcha is not available in the WordPress language the plugin will fall back to "Auto Detect". Please refer to the table below, on which languages are supported by WordPress, Nocaptcha and reCaptcha.
