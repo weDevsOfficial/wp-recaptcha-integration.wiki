@@ -17,7 +17,7 @@ The first one `recaptcha_valid` will return a boolean indicating if the user inp
 
 Use it like this:
 
-    $recaptcha_valid = apply_filters( 'recaptcha_valid' , true );
+    $recaptcha_valid = apply_filters( 'recaptcha_valid' , null )  !== false;
 
 The second one `recaptcha_error` will return a `WP_Error` when the verification fails, the first filter argument otherwise. 
 
