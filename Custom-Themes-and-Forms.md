@@ -46,14 +46,31 @@ That one should do it:
 
 **Note:** The optional argument `$attr` will not work for the old style reCaptcha. 
 
-By default the plugin hooks into the `comment_form_defaults` filter, populating the `comment_notes_after` field. ([Filter reference](https://developer.wordpress.org/reference/hooks/comment_form_defaults/), [WP Source](https://core.trac.wordpress.org/browser/tags/4.1/src/wp-includes/comment-template.php#L2200) ) It is the only way to dispaly a captcha right above te submit button. However it looks a little clumsy, and you probably do not want to mess around with that confusing `$comment_form_defaults` array.
+By default the plugin hooks into the `comment_form_defaults` filter, populating the `comment_notes_after` field. ([Filter reference](https://developer.wordpress.org/reference/hooks/comment_form_defaults/), [WP Source](https://core.trac.wordpress.org/browser/tags/4.1/src/wp-includes/comment-template.php#L2200) ) Until WordPress 4.2 this was the only way to display a captcha right above the submit button. 
 
     $comment_form_defaults = apply_filters('comment_form_defaults' , array() );
     echo $comment_form_defaults['comment_notes_after'];
 
+WP 4.2. introduces the `comment_form_submit_button` filter. Enable the option saying 'My Comment Form is WordPress 4.2 compatible.' in the plugin settings and use it like this:
+
+    $my_comment_form_button = apply_filters('comment_form_submit_button' , '<input type="submit" name="submit" value="Post Comment, Dude" />' );
+    echo $my_comment_form_button;
+
+
 ### Validating
 
 For validation the plugin hooks into the WP action `pre_comment_on_post`. When validation fails it will call `wp_die()` with a corresponding error message. In the very unlikely case, that you implement your own comment processing, make sure you have a `do_action( 'pre_comment_on_post' )` in your script.
+
+When your form data is being sent via ajax, the return value of `apply_filters('recaptcha_valid',null)` will tell you if the captcha is valid.
+
+    function my_ajax_comment_form_sumbit() {
+        $recaptcha_valid = apply_filters('recaptcha_valid',null);
+        if ( $recaptcha_valid ) {
+            // process comment submission
+        } else {
+            // send error message.
+        }
+    }
 
 Login
 -----
